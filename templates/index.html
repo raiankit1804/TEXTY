@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>TEXTY BY WEBKYS - PDF Extractor</title>
+<title>PDFleText BY WEBKYS - PDF Extractor</title>
 <style>
 body { margin:0; background:#f7f8fa; font-family:'Segoe UI',sans-serif; color:#222; }
 .header { text-align:center; margin-top:2em; }
@@ -47,7 +47,7 @@ button:hover {background:linear-gradient(90deg,#a287f4,#00c8fd);}
  <footer class="footer">by <b>WebKys</b></footer>
 </div>
 <script>
-const textLogo='TEXTY BY WEBKYS';const autoElem=document.getElementById('autotype');let i=0;(function typeWriter(){if(i<=textLogo.length){autoElem.textContent=textLogo.substr(0,i);i++;setTimeout(typeWriter,60)}})();
+const textLogo='PDFleText';const autoElem=document.getElementById('autotype');let i=0;(function typeWriter(){if(i<=textLogo.length){autoElem.textContent=textLogo.substr(0,i);i++;setTimeout(typeWriter,60)}})();
 function uploadPDF(){
  const fileInput=document.getElementById("pdfInput");
  if(!fileInput.files.length){alert("Please choose a PDF file first.");return;}
