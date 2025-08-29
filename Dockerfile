@@ -1,22 +1,32 @@
-# Use official Python 3 slim image
+# Use official Python 3.12 slim base image
 FROM python:3.12-slim
 
-# Install Tesseract OCR and dependencies
+# Install system dependencies needed for Tesseract OCR and PDF processing
 RUN apt-get update && \
-    apt-get install -y tesseract-ocr libtesseract-dev libleptonica-dev libgl1-mesa-glx && \
+    apt-get install -y --no-install-recommends \
+        tesseract-ocr \
+        libtesseract-dev \
+        libleptonica-dev \
+        libgl1 \
+        pkg-config \
+        build-essential && \
     rm -rf /var/lib/apt/lists/*
 
+# Set working directory inside the container
 WORKDIR /app
 
+# Copy requirements and install dependencies
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
+# Copy the rest of the application files
 COPY . .
 
-EXPOSE 8000
+# Expose the port Railway will map automatically
+EXPOSE 8080
 
-ENV FLASK_APP=app.py
-ENV FLASK_RUN_HOST=0.0.0.0
-ENV FLASK_RUN_PORT=8000
+# Railway provides PORT env var, so we map Flask to it
+ENV FLASK_APP=app.py \
+    FLASK_RUN_HOST=0.0.0.0
 
-CMD ["python", "app.py"]
+CMD ["sh", "-c", "python app.py --port=${PORT:-8080}"]
