@@ -39,4 +39,4 @@ docker run -p 8000:8000 texty
 `POST /extract` with a PDF in the `file` field. It returns JSON with one object per page: `page_num`, `text`, `tables` (HTML) and `images` (base64).
 
 ---
-Made by [Ankit Rai](https://github.com/raiankit1804)
+Made by [Ankit Rai](https://github.com/raiankit1804) · [raiankit9621@gmail.com](mailto:raiankit9621@gmail.com)
